@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #17211b;
+  background: #f5f7f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+main {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+p {
+  max-width: 38rem;
+  line-height: 1.6;
+}
+
+a {
+  width: fit-content;
+  color: #fff;
+  background: #245c3c;
+  border-radius: 0.4rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+}
+
+a:hover {
+  background: #17442b;
+}

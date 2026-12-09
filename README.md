@@ -1,7 +1,23 @@
-# HJMH Innovations Limited
+# HJMH Website
 
-This website presents **HJMH Innovations Limited**, a print and branding company in Abuja, Nigeria.
+This repository contains the existing nursery website as exported Webflow HTML and a Next.js app for future React development.
 
-**From idea to impression.** The company serves individuals, SMEs, corporates, government agencies, and large clients with high-quality print: digital production, large-format work, stationery, signage, merchandise, and promotional materials.
+## Run locally
 
-Visitors can explore services, view sample work, read news and insights, learn about the team, and find contact details.
+Install dependencies and start the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The Next.js starter page links to the existing site at `/legacy/index.html`.
+
+The original HTML pages and `assets/` remain at the repository root. The `predev` and `prebuild` scripts copy them into the ignored `public/legacy/` directory so their pages, styles, and scripts continue to work while they are migrated. Edit the original files, not the generated copy.
+
+To create a production build and run it locally:
+
+```bash
+npm run build
+npm start
+```
