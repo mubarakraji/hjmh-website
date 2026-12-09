@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLink, SiteCTA } from "../../components/site-ui";
+import { SiteCTA, TemplateButton } from "../../components/site-ui";
 import { getService, services } from "../../lib/services";
 
 type ServicePageProps = {
@@ -33,89 +33,122 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const relatedServices = service.related
     .map((relatedSlug) => getService(relatedSlug))
     .filter((relatedService) => relatedService !== undefined);
+  const productList = service.products ?? service.suitableFor;
 
   return (
     <main>
-      <section className="service-detail-hero">
-        <div className="container">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span>/</span><Link href="/services">Services</Link><span>/</span><span>{service.title}</span>
-          </nav>
-          <div className="service-detail-grid">
-            <div className="service-detail-copy">
-              <p className="eyebrow"><span className="eyebrow-line" /> {service.title}</p>
-              <h1>{service.headline}</h1>
-              <p className="service-detail-summary">{service.summary}</p>
-              <Link className="button button-primary" href="/contact">Contact us <span aria-hidden="true">↗</span></Link>
+      <section className="section hero-article-section hjmh-service-hero">
+        <Image
+          src={service.heroImage}
+          alt={service.heroImageAlt}
+          fill
+          preload
+          sizes="100vw"
+          className="image-cover hjmh-service-hero-image"
+        />
+        <div className="hjmh-service-hero-overlay" aria-hidden="true" />
+        <div className="w-layout-blockcontainer main-container w-container">
+          <div className="headline-hero hjmh-service-hero-copy template-reveal">
+            <div className="label-master">
+              <div className="label-small">{service.title}</div>
             </div>
-            <div className="service-detail-image">
-              <Image src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 800px) 90vw, 48vw" />
-              <span className="image-tag">Illustrative photography</span>
+            <h1 className="text-h1">{service.headline}</h1>
+            <p className="text-large text-wrap-hero tone-medium">{service.summary}</p>
+            <TemplateButton href="/contact">Discuss Your Project</TemplateButton>
+          </div>
+        </div>
+      </section>
+
+      <section className="section program-image-section hjmh-service-intro-section">
+        <div className="w-layout-blockcontainer main-container w-container">
+          <div className="hjmh-service-feature-grid">
+            <figure className="hjmh-service-feature-visual template-reveal">
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 767px) 100vw, 55vw"
+                className="image-cover"
+              />
+            </figure>
+            <div className="hjmh-service-feature-copy template-reveal">
+              <div className="label-master">
+                <div className="label-small">Service Overview</div>
+              </div>
+              <h2 className="text-h3">{service.overviewHeading}</h2>
+              <p className="text-large">{service.overview}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section service-overview">
-        <div className="container service-overview-grid">
-          <div>
-            <p className="eyebrow"><span className="eyebrow-line" /> The service</p>
-            <h2>Print that works as hard as your idea.</h2>
-          </div>
-          <div>
-            <p>{service.overview}</p>
-            <p className="service-contact-prompt">{service.contactPrompt}</p>
+      <section className="section program-body-section hjmh-service-offerings-section">
+        <div className="w-layout-blockcontainer main-container w-container">
+          <div className="hjmh-service-offerings">
+            <div className="headline-program-carousel template-reveal hjmh-service-offerings-heading">
+              <div className="heading-program-carousel">
+                <div className="label-large">{service.offeringsLabel}</div>
+                <h2 className="no-margins">{service.offeringsHeading}</h2>
+              </div>
+              <p className="text-large max-w-[500px] tone-medium">{service.offeringsDescription}</p>
+            </div>
+            <div className="hjmh-product-list">
+              {productList.map((product, index) => (
+                <div className="hjmh-product-item template-reveal" key={product}>
+                  <span className="hjmh-product-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-body-bold">{product}</span>
+                </div>
+              ))}
+            </div>
+            {service.products ? (
+              <div className="mt-8 template-reveal">
+                <h3 className="text-h5">Suitable for</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {service.suitableFor.map((application) => (
+                    <span className="hjmh-application-pill" key={application}>
+                      {application}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
 
-      <section className="section service-products">
-        <div className="container">
-          <div className="service-products-heading">
-            <div>
-              <p className="eyebrow"><span className="eyebrow-line" /> {service.products ? "Product range" : "Suitable for"}</p>
-              <h2>{service.products ? "Made for the way you work." : "Print for every kind of need."}</h2>
+      <section className="section blog-carousel-section">
+        <div className="w-layout-blockcontainer main-container w-container">
+          <div className="headline-program-carousel template-reveal">
+            <div className="heading-program-carousel">
+              <div className="label-large">Keep Exploring</div>
+              <h2 className="no-margins">Related services</h2>
             </div>
-            <p>Practical print solutions, tailored to your requirements.</p>
           </div>
-          <div className="product-list">
-            {(service.products ?? service.suitableFor).map((product, index) => (
-              <article className="product-item" key={product}>
-                <span>0{index + 1}</span>
-                <h3>{product}</h3>
-                <span className="product-arrow" aria-hidden="true">↗</span>
-              </article>
-            ))}
-          </div>
-          {service.products ? (
-            <div className="suitable-row">
-              <h3>Suitable for</h3>
-              <div>{service.suitableFor.map((application) => <span className="application-pill" key={application}>{application}</span>)}</div>
-            </div>
-          ) : null}
-          <p className="image-disclaimer-copy">Photography is illustrative and does not represent a completed HJMH client project.</p>
-        </div>
-      </section>
-
-      <section className="related-section">
-        <div className="container related-layout">
-          <div>
-            <p className="eyebrow"><span className="eyebrow-line" /> Keep exploring</p>
-            <h2>Related services</h2>
-          </div>
-          <div className="related-links">
+          <div className="hjmh-related-grid">
             {relatedServices.map((related) => (
-              <ArrowLink href={`/services/${related.slug}`} key={related.slug}>{related.title}</ArrowLink>
+              <Link
+                className="hjmh-related-link"
+                href={`/services/${related.slug}`}
+                key={related.slug}
+              >
+                <span className="hjmh-related-copy">
+                  <span className="label-small tone-medium">Explore Service</span>
+                  <span className="text-h5">{related.title}</span>
+                  <span className="text-small tone-medium">{related.cardDescription}</span>
+                </span>
+                <span className="hjmh-related-arrow" aria-hidden="true">↗</span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       <SiteCTA
-        eyebrow="Ready when you are"
         title="Have a project in mind?"
         description={service.contactPrompt}
-        buttonLabel="Contact us"
+        buttonLabel="Contact Us"
+        className="hjmh-service-cta-section"
       />
     </main>
   );

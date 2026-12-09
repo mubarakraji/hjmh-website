@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { TemplateMotion } from "./components/template-motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
   },
   description:
     "HJMH Innovations provides high-quality printing, production and branding solutions in Abuja, Nigeria.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -19,8 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body suppressHydrationWarning>
         <SiteHeader />
+        <TemplateMotion />
         {children}
         <SiteFooter />
       </body>
