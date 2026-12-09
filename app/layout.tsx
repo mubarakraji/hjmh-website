@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "./components/site-footer";
+import { SiteHeader } from "./components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "HJMH Website",
-  description: "Next.js workspace for the HJMH website.",
+  title: {
+    default: "HJMH Innovations | Printing & Branding in Abuja",
+    template: "%s | HJMH Innovations",
+  },
+  description:
+    "HJMH Innovations provides high-quality printing, production and branding solutions in Abuja, Nigeria.",
 };
 
 export default function RootLayout({
@@ -13,7 +19,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
